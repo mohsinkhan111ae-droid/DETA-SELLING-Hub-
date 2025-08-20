@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Data Selling</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,Helvetica,sans-serif;background:#0b0016;color:#f5f3ff;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:28px}
+    .wrap{width:min(92vw,860px);background:linear-gradient(180deg,#1a0b35,#1a0b35) padding-box,linear-gradient(180deg,#3a1d6b,#5321aa) border-box;border:1px solid transparent;border-radius:28px;padding:36px 36px 42px;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+    h1{margin:0 0 6px;text-align:center;font-size:40px}
+    p.rate{text-align:center;color:#c9bdf2;margin:0 0 14px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+    .tile{background:#2a1458;border-radius:16px;padding:22px;text-align:center}
+    .big{font-size:36px;font-weight:900}
+    .bar{height:16px;background:#3a3353;border-radius:12px;overflow:hidden;margin:12px 0 24px}
+    .bar > div{height:100%;width:0;background:linear-gradient(90deg,#00e5ff,#00ff88)}
+    .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    button{padding:18px 26px;border:none;border-radius:16px;font-size:18px;font-weight:900;cursor:pointer}
+    .start{background:#22c55e;color:#042810}
+    .stop{background:#ef4444;color:#300707}
+    .reset{background:#fde047;color:#3b2f00}
+    .note{text-align:center;color:#d8d5ff;margin-top:16px;font-size:14px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Live Data Selling</h1>
+    <p class="rate">Rate: 500 MB = ₹1000 → ₹2.00/MB. Selling at 20 MB/sec → ₹40/sec</p>
+    <div class="grid">
+      <div class="tile">
+        <div class="big" id="mbSold">0 MB</div>
+        <div>Session Data Sold</div>
+      </div>
+      <div class="tile">
+        <div class="big" id="earn">₹0.00</div>
+        <div>Session Earnings</div>
+      </div>
+    </div>
+    <div class="bar"><div id="barFill"></div></div>
+    <div class="actions">
+      <button class="start" id="startBtn">Start Selling</button>
+      <button class="stop" id="stopBtn">Stop & Withdraw</button>
+      <button class="reset" id="resetBtn">Reset</button>
+    </div>
+    <div class="note">Demo UI only. Earnings update live while selling.</div>
+  </div>
+
+<script>
+if(localStorage.getItem('ds_paid') !== 'true'){ window.location.href = 'payment.html'; }
+let running=false; let mb=0; let earn=0; const per=2.0; const speed=20;
+const mbEl=document.getElementById('mbSold'); const earnEl=document.getElementById('earn'); const barFill=document.getElementById('barFill');
+function updateUI(){ mbEl.textContent=mb.toFixed(0)+' MB'; earnEl.textContent='₹'+earn.toFixed(2); const pct=Math.min(mb/500,1)*100; barFill.style.width=pct+'%'; }
+let timer=null;
+function tick(){ mb+=speed/10; earn+=(speed/10)*per; updateUI(); }
+document.getElementById('startBtn').addEventListener('click', ()=>{ if(running) return; running=true; timer=setInterval(tick,100); });
+document.getElementById('stopBtn').addEventListener('click', ()=>{ running=false; if(timer){clearInterval(timer); timer=null;} alert('Withdraw initiated (demo).'); });
+document.getElementById('resetBtn').addEventListener('click', ()=>{ running=false; if(timer){clearInterval(timer); timer=null;} mb=0; earn=0; updateUI(); });
+updateUI();
+</script>
+</body>
+</html>

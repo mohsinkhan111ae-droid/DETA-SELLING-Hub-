@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register</title>
+  <style>
+    :root{
+      --bg:#05060a;--panel:#0d1321;--muted:#94a3b8;--accent:#60a5fa;--accent2:#22d3ee;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,Helvetica,sans-serif;background:radial-gradient(1200px 800px at 10% -10%,#0f172a 0,#05060a 60%);color:#e5e7eb;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
+    .card{width:min(92vw,720px);background:linear-gradient(180deg,#0b1220,#0b1220) padding-box,linear-gradient(180deg,#1f2937,#334155) border-box;border:1px solid transparent;border-radius:28px;padding:40px 44px;box-shadow:0 40px 80px rgba(0,0,0,.45)}
+    h1{margin:0 0 10px;font-size:42px;letter-spacing:.4px}
+    p.sub{margin:0 0 24px;color:var(--muted);font-size:18px}
+    label{display:block;margin:14px 0 8px;font-weight:700;letter-spacing:.2px}
+    input{width:100%;padding:16px 18px;border-radius:14px;border:1px solid #334155;background:#0b1220;color:#e2e8f0;font-size:18px;outline:none}
+    input:focus{border-color:var(--accent)}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .btn{width:100%;margin-top:22px;padding:18px;border:none;border-radius:16px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#0b1220;font-size:20px;font-weight:900;cursor:pointer}
+    .link{display:block;text-align:center;margin-top:16px;color:var(--accent);text-decoration:none;font-weight:800}
+    .note{font-size:13px;color:var(--muted);margin-top:14px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Create your account</h1>
+    <p class="sub">Big, clean UI. Demo stores data in your browser only.</p>
+    <form id="regForm">
+      <div class="row">
+        <div><label>First name</label><input id="first" type="text" required placeholder="John"></div>
+        <div><label>Last name</label><input id="last" type="text" required placeholder="Doe"></div>
+      </div>
+      <label>Email</label><input id="email" type="email" required placeholder="you@example.com">
+      <label>Password</label><input id="pass" type="password" required placeholder="••••••••">
+      <button class="btn" type="submit">Register</button>
+    </form>
+    <a class="link" href="login.html">Already have an account? Sign in</a>
+    <div class="note">Demo only: localStorage used. No data is sent to any server.</div>
+  </div>
+
+<script>
+document.getElementById('regForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = (document.getElementById('first').value + ' ' + document.getElementById('last').value).trim();
+  const email = document.getElementById('email').value.trim();
+  const pass = document.getElementById('pass').value;
+  if(!name || !email || !pass){ alert('Please fill all fields'); return; }
+  localStorage.setItem('ds_name', name);
+  localStorage.setItem('ds_email', email);
+  localStorage.setItem('ds_pass', pass);
+  localStorage.setItem('ds_registered', 'true');
+  localStorage.removeItem('ds_logged');
+  localStorage.removeItem('ds_paid');
+  window.location.href = 'login.html';
+});
+</script>
+</body>
+</html>

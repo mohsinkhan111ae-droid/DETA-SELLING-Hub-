@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment</title>
+  <style>
+    :root{--bg:#0b0b0b;--panel:#16181d;--accent:#fb923c;--accent2:#f59e0b;}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,Helvetica,sans-serif;background:radial-gradient(1000px 700px at 20% -10%,#3a1f04 0,#0b0b0b 60%);color:#e5e7eb;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
+    .card{width:min(92vw,760px);background:linear-gradient(180deg,#0f1116,#0f1116) padding-box,linear-gradient(180deg,#3b290f,#3f2b10) border-box;border:1px solid transparent;border-radius:28px;padding:44px;box-shadow:0 40px 80px rgba(0,0,0,.45);text-align:center}
+    h1{margin:0 0 16px;font-size:44px}
+    p{color:#cbd5e1;font-size:18px}
+    .upi{font-size:28px;font-weight:900;margin:16px auto 20px;background:#10141b;border:1px dashed #374151;border-radius:14px;padding:16px 20px;max-width:520px}
+    .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
+    button{padding:18px 24px;border:none;border-radius:16px;font-size:18px;font-weight:800;cursor:pointer}
+    .primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#1f1304}
+    .secondary{background:#334155;color:#e2e8f0}
+    .note{font-size:13px;color:#9aa5b1;margin-top:14px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Payment Gateway</h1>
+    <p>Send payment to the UPI ID below, then continue.</p>
+    <div class="upi" id="upiText">6005098281@MBK</div>
+    <div class="row">
+      <button class="secondary" id="copyBtn" type="button">Copy UPI</button>
+      <a href="dashboard.html" id="continueLink"><button class="primary" type="button">I have paid – Continue</button></a>
+    </div>
+    <div class="note">Demo only. No real payment processing here.</div>
+  </div>
+
+<script>
+if(localStorage.getItem('ds_logged') !== 'true'){ window.location.href = 'login.html'; }
+document.getElementById('copyBtn').addEventListener('click', function(){
+  const upi = document.getElementById('upiText').innerText;
+  navigator.clipboard.writeText(upi).then(()=> alert('UPI copied: ' + upi));
+});
+document.getElementById('continueLink').addEventListener('click', function(){
+  localStorage.setItem('ds_paid','true');
+});
+</script>
+</body>
+</html>

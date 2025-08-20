@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login</title>
+  <style>
+    :root{--bg:#05060a;--panel:#0d1321;--muted:#94a3b8;--accent:#34d399;--accent2:#22c55e;}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,Helvetica,sans-serif;background:radial-gradient(1200px 800px at 90% -10%,#052e2b 0,#05060a 60%);color:#e5e7eb;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
+    .card{width:min(92vw,720px);background:linear-gradient(180deg,#091519,#091519) padding-box,linear-gradient(180deg,#0f5132,#14532d) border-box;border:1px solid transparent;border-radius:28px;padding:48px;box-shadow:0 40px 80px rgba(0,0,0,.45)}
+    h1{margin:0 0 14px;font-size:46px;letter-spacing:.5px}
+    p.sub{margin:0 0 28px;color:var(--muted);font-size:20px}
+    label{display:block;margin:16px 0 10px;font-weight:800;letter-spacing:.3px}
+    input{width:100%;padding:20px;border-radius:16px;border:1px solid #27594a;background:#0b1f1a;color:#e2e8f0;font-size:20px}
+    input:focus{border-color:var(--accent)}
+    .btn{width:100%;margin-top:26px;padding:20px;border:none;border-radius:18px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#032014;font-size:22px;font-weight:900;cursor:pointer}
+    .err{color:#f87171;margin-top:14px;display:none;font-weight:700}
+    .link{display:block;text-align:center;margin-top:18px;color:var(--accent);text-decoration:none;font-weight:900}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Sign in</h1>
+    <p class="sub">Big login page — continue to payment.</p>
+    <form id="loginForm">
+      <label>Email</label><input id="email" type="email" required placeholder="you@example.com">
+      <label>Password</label><input id="pass" type="password" required placeholder="••••••••">
+      <button class="btn" type="submit">Login</button>
+      <div id="err" class="err">Incorrect email or password.</div>
+    </form>
+    <a class="link" href="register.html">Create a new account</a>
+  </div>
+
+<script>
+if(localStorage.getItem('ds_registered') !== 'true'){ window.location.href = 'register.html'; }
+document.getElementById('loginForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const email = document.getElementById('email').value.trim();
+  const pass  = document.getElementById('pass').value;
+  if(email === localStorage.getItem('ds_email') && pass === localStorage.getItem('ds_pass')){
+    localStorage.setItem('ds_logged','true');
+    window.location.href = 'payment.html';
+  } else {
+    document.getElementById('err').style.display='block';
+  }
+});
+</script>
+</body>
+</html>
